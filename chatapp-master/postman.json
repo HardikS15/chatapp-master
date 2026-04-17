@@ -1,0 +1,694 @@
+{
+	"info": {
+		"_postman_id": "ee27600d-8e4f-4a91-bc6d-4f881553b3d0",
+		"name": "chat_app",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34888474",
+		"_collection_link": "https://fantasy-7139.postman.co/workspace/sports~9a55f8c7-0616-4538-9ebc-46da2e6ec91b/collection/34888474-ee27600d-8e4f-4a91-bc6d-4f881553b3d0?action=share&source=collection_link&creator=34888474"
+	},
+	"item": [
+		{
+			"name": "otp send",
+			"item": [
+				{
+					"name": "registerUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mobile\":9783266449\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/registerUser",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"registerUser"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "verify otp",
+			"item": [
+				{
+					"name": "otpVerify",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mobile\":9783266449,\r\n    \"otp\":221408\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/otpVerify",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"otpVerify"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "create chat",
+			"item": [
+				{
+					"name": "createChat",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibW9iaWxlIjo5NzgzMjY2NDQ5LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzM3MDA3NjQ2LCJleHAiOjE3Njg1NDM2NDZ9.6kE5TFnBjJmDstFr9gIv0emDKJTtyAAchi192A6PfGs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\":7\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/createChat",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"createChat"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "messageRead",
+			"item": [
+				{
+					"name": "messageRead",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwibW9iaWxlIjo5NzgzMjY2NDQ3LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzMwOTcyMzcxLCJleHAiOjE3NjI1MDgzNzF9.xRLDCoIcuzTEp_92gyxJZtkW-TJoNA9TiJafBdaN_d8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"receiverId\":1,\r\n    \"messageId\":[6,7,8,9,10]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/messageRead",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"messageRead"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "active users",
+			"item": [
+				{
+					"name": "activeusers",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/activeusers",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"activeusers"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "get chats",
+			"item": [
+				{
+					"name": "getChats",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibW9iaWxlIjo5NzgzMjY2NDQ5LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzM3MDA3NjQ2LCJleHAiOjE3Njg1NDM2NDZ9.6kE5TFnBjJmDstFr9gIv0emDKJTtyAAchi192A6PfGs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"senderId\":9,\r\n    \"receiverId\":50,\r\n    \"page\":1,\r\n    \"role_id\":2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/getChats",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"getChats"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "message delete",
+			"item": [
+				{
+					"name": "messageDelete",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"messageId\":1,\r\n    \"senderId\":1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/messageDelete",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"messageDelete"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Chat list",
+			"item": [
+				{
+					"name": "chatList",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8800/chatList",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"chatList"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contacts",
+			"item": [
+				{
+					"name": "contacts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywibW9iaWxlIjo5NzgzMjY2NDQ4LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzMwODk0MDkyLCJleHAiOjE3MzExOTQwOTJ9.GukKdWPAr1kpeEWUwuEOmIpogkeJqVsAZdCGKbdJGzA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8800/contacts",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"contacts"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "profile",
+			"item": [
+				{
+					"name": "profileUpdate",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwibW9iaWxlIjo5NzgzMjY2NDQ3LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzMwOTcyMzcxLCJleHAiOjE3NjI1MDgzNzF9.xRLDCoIcuzTEp_92gyxJZtkW-TJoNA9TiJafBdaN_d8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "manjeet choudhary",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "postman-cloud:///1ef55526-d3dc-4a60-bf62-695aa0575989"
+								}
+							]
+						},
+						"url": {
+							"raw": "localhost:8800/profileUpdate",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"profileUpdate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getmyprofile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibW9iaWxlIjo5NzgzMjY2NDQ5LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzMwOTc5MTcxLCJleHAiOjE3NjI1MTUxNzF9.vcu6usnUaQunIJk23UIkw0QUSHWm33ifCtBexgQqEu0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8800/getmyprofile",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"getmyprofile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Qr",
+			"item": [
+				{
+					"name": "generateqr",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8800/generateqr",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"generateqr"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "link device",
+			"item": [
+				{
+					"name": "linkedDevice",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"sessionToken\":\"\",\r\n    \"userId\":\"2\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/linkedDevice",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"linkedDevice"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getLinkedDevice",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibW9iaWxlIjo5NzgzMjY2NDQ5LCJyb2xlIjoidXNlciIsInJvbGVfaWQiOjEsImFjY291bnRfc3RhdHVzIjoiQWN0aXZlIiwiaWF0IjoxNzMwOTc5MTcxLCJleHAiOjE3NjI1MTUxNzF9.vcu6usnUaQunIJk23UIkw0QUSHWm33ifCtBexgQqEu0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8800/getLinkedDevice",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"getLinkedDevice"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "contact list",
+			"item": [
+				{
+					"name": "contactList",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mobileNumbers\":[\r\n  \"+919783266449\",\r\n  \"+91 9783264449\",\r\n  \"6377068194\",\r\n  \"91832 60449\",\r\n  \"+91 97832 16449\"\r\n]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/contactList",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"contactList"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "group",
+			"item": [
+				{
+					"name": "create group",
+					"item": [
+						{
+							"name": "createGroup",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"users\":[1,2,3],\r\n    \"createdBy\":2,\r\n    \"groupName\":\"chatlist\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:8800/createGroup",
+									"host": [
+										"localhost"
+									],
+									"port": "8800",
+									"path": [
+										"createGroup"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "groupInfo",
+					"item": [
+						{
+							"name": "localhost:8800/groupInfo",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\":8\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:8800/groupInfo",
+									"host": [
+										"localhost"
+									],
+									"port": "8800",
+									"path": [
+										"groupInfo"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "groupSettings",
+					"item": [
+						{
+							"name": "groupSetting",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\":\"livechatttttt\",\r\n    \"admin\":[{\"id\":1,\"isAdmin\":true},{\"id\":2,\"isAdmin\":true}],\r\n    \"addMembers\":[6,7],\r\n    \"removeMembers\":[1],\r\n    \"groupId\":8\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:8800/groupSetting",
+									"host": [
+										"localhost"
+									],
+									"port": "8800",
+									"path": [
+										"groupSetting"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "message info",
+					"item": [
+						{
+							"name": "messageInfo",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "localhost:8800/messageInfo?id=325",
+									"host": [
+										"localhost"
+									],
+									"port": "8800",
+									"path": [
+										"messageInfo"
+									],
+									"query": [
+										{
+											"key": "id",
+											"value": "325"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "clearChat",
+			"item": [
+				{
+					"name": "clearChat",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\":4\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8800/clearChat",
+							"host": [
+								"localhost"
+							],
+							"port": "8800",
+							"path": [
+								"clearChat"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

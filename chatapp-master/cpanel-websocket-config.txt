@@ -1,0 +1,88 @@
+# cPanel Apache Configuration for WebSocket Support
+# Add this to your Apache vhost configuration via cPanel
+
+# Option 1: Via cPanel "Apache Configuration" → "Include Editor"
+# Add this to the "Pre Virtual Host Include" or "Post Virtual Host Include"
+
+# For chatapp.webspidy.in domain, add this configuration:
+
+<VirtualHost *:443>
+    ServerName chatapp.webspidy.in
+    
+    # Existing SSL configuration (keep your existing SSL settings)
+    
+    # WebSocket Support - MUST use ProxyPass with mod_proxy_wstunnel
+    # Enable mod_proxy_wstunnel first: sudo /usr/local/cpanel/scripts/ensure_vhost_includes_are_processed
+    
+    # WebSocket proxy - handles /ws path
+    ProxyPass /ws ws://localhost:8800/ws
+    ProxyPassReverse /ws ws://localhost:8800/ws
+    
+    # Alternative: Use RewriteRule (if ProxyPass doesn't work)
+    RewriteEngine On
+    RewriteCond %{HTTP:Upgrade} =websocket [NC]
+    RewriteCond %{HTTP:Connection} =upgrade [NC]
+    RewriteRule ^/ws(.*) ws://localhost:8800/ws$1 [P,L]
+    
+    # Regular HTTP proxy for other requests
+    ProxyPreserveHost On
+    ProxyPass / http://localhost:8800/
+    ProxyPassReverse / http://localhost:8800/
+</VirtualHost>
+
+# For HTTP (port 80) - same configuration without SSL
+<VirtualHost *:80>
+    ServerName chatapp.webspidy.in
+    
+    # WebSocket proxy
+    ProxyPass /ws ws://localhost:8800/ws
+    ProxyPassReverse /ws ws://localhost:8800/ws
+    
+    RewriteEngine On
+    RewriteCond %{HTTP:Upgrade} =websocket [NC]
+    RewriteCond %{HTTP:Connection} =upgrade [NC]
+    RewriteRule ^/ws(.*) ws://localhost:8800/ws$1 [P,L]
+    
+    # Regular HTTP proxy
+    ProxyPreserveHost On
+    ProxyPass / http://localhost:8800/
+    ProxyPassReverse / http://localhost:8800/
+</VirtualHost>
+
+# ============================================
+# INSTRUCTIONS FOR cPanel:
+# ============================================
+# 
+# Method 1: Via cPanel Interface
+# 1. Log into cPanel
+# 2. Go to "Apache Configuration" → "Include Editor"
+# 3. Select "Pre Virtual Host Include" or "Post Virtual Host Include"
+# 4. Add the configuration above
+# 5. Save and Apache will reload automatically
+#
+# Method 2: Via WHM (if you have access)
+# 1. Log into WHM
+# 2. Go to "Service Configuration" → "Apache Configuration" → "Include Editor"
+# 3. Add the configuration
+# 4. Save and restart Apache
+#
+# Method 3: Via SSH (if you have root/sudo access)
+# 1. Enable mod_proxy_wstunnel:
+#    sudo /usr/local/cpanel/scripts/ensure_vhost_includes_are_processed
+#    # Check if module exists: apache2ctl -M | grep proxy_wstunnel
+# 2. Edit the vhost file:
+#    sudo nano /usr/local/apache/conf/userdata/std/2/webspidy/chatapp.webspidy.in.conf
+# 3. Add the configuration above
+# 4. Rebuild Apache config:
+#    sudo /usr/local/cpanel/scripts/rebuildhttpdconf
+#    sudo /usr/local/cpanel/scripts/restartsrv_httpd
+#
+# ============================================
+# TESTING:
+# ============================================
+# After configuration, test with:
+# wss://chatapp.webspidy.in/ws?token=YOUR_TOKEN
+#
+# If it still doesn't work, use direct port access:
+# ws://163.61.38.78:8800/ws?token=YOUR_TOKEN
+

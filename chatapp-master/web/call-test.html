@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call System Tester - Chat App</title>
+    <style>
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --bg: #0b141a;
+            --panel: #202c33;
+            --text: #e9edef;
+            --accent: #00a884;
+            --danger: #f44336;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+        .panel {
+            background: var(--panel);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        h2, h3 { color: var(--primary); margin-top: 0; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; opacity: 0.8; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background: #2a3942;
+            border: 1px solid #3b4a54;
+            color: white;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        .btn-primary { background: var(--primary); color: #0b141a; }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        #log-container {
+            height: 500px;
+            overflow-y: auto;
+            background: #111b21;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            border: 1px solid #3b4a54;
+        }
+        .log-entry { margin-bottom: 8px; border-left: 3px solid transparent; padding-left: 10px; line-height: 1.4; }
+        .log-in { border-color: #3498db; color: #3498db; }
+        .log-out { border-color: #f1c40f; color: #f1c40f; }
+        .log-sys { border-color: #2ecc71; color: #2ecc71; }
+        .log-err { border-color: #e74c3c; color: #ff5252; }
+        
+        .call-card {
+            background: #3b4a54;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid var(--primary);
+        }
+        .status-badge {
+            background: var(--primary);
+            color: black;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            float: right;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Left Panel: Auth & Actions -->
+        <div class="panel">
+            <h2>Signaling Test</h2>
+            
+            <div id="connection-status" style="margin-bottom: 10px; color: red; font-weight: bold;">● Disconnected</div>
+            
+            <div class="form-group">
+                <label>WebSocket URL</label>
+                <input type="text" id="ws-url" value="wss://chatapp.webspidy.in/ws">
+            </div>
+            
+            <div class="form-group">
+                <label>JWT Token</label>
+                <textarea id="token-input" rows="3" placeholder="Paste Token Here..."></textarea>
+            </div>
+            
+            <button id="btn-connect" class="btn-primary">Connect to WebSocket</button>
+            <button id="btn-disconnect" class="btn-danger" style="display:none;">Disconnect</button>
+            
+            <hr style="margin: 20px 0; border: 0.5px solid #3b4a54;">
+            
+            <div id="calling-controls" style="opacity: 0.5; pointer-events: none;">
+                <h3>Initiate Call</h3>
+                <div class="form-group">
+                    <label>Receiver ID (User ID)</label>
+                    <input type="number" id="receiver-id" placeholder="Enter User ID">
+                </div>
+                <div class="form-group">
+                    <label>Call Type</label>
+                    <select id="call-type">
+                        <option value="audio">Audio Call</option>
+                        <option value="video">Video Call</option>
+                    </select>
+                </div>
+                <button id="btn-call" class="btn-accent">Start Call</button>
+            </div>
+            
+            <div id="active-call-panel" class="call-card">
+                <span id="call-status" class="status-badge">None</span>
+                <div style="font-weight: bold; margin-bottom: 5px;">Active Call</div>
+                <div id="call-details" style="font-size: 0.9rem; margin-bottom: 15px;">No active call</div>
+                
+                <div class="controls-row">
+                    <button id="btn-ringing" class="btn-primary" style="display:none;">Send Ringing</button>
+                    <button id="btn-accept" class="btn-primary" style="display:none;">Accept Call (Answer)</button>
+                    <button id="btn-reject" class="btn-danger" style="display:none;">Reject Call</button>
+                    <button id="btn-end" class="btn-danger" style="display:none;">End Call</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Real-time Logs -->
+        <div class="panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h2 style="margin:0;">Signaling Logs</h2>
+                <button id="btn-clear" style="width: auto; padding: 5px 10px; font-size: 0.8rem;">Clear Logs</button>
+            </div>
+            <div id="log-container"></div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let currentCallId = null;
+        let currentPeerId = null;
+
+        const el = {
+            wsUrl: document.getElementById('ws-url'),
+            token: document.getElementById('token-input'),
+            log: document.getElementById('log-container'),
+            btnConnect: document.getElementById('btn-connect'),
+            btnDisconnect: document.getElementById('btn-disconnect'),
+            btnCall: document.getElementById('btn-call'),
+            btnRinging: document.getElementById('btn-ringing'),
+            btnAccept: document.getElementById('btn-accept'),
+            btnReject: document.getElementById('btn-reject'),
+            btnEnd: document.getElementById('btn-end'),
+            callPanel: document.getElementById('active-call-panel'),
+            callStatus: document.getElementById('call-status'),
+            callDetails: document.getElementById('call-details'),
+            statusText: document.getElementById('connection-status'),
+            controls: document.getElementById('calling-controls'),
+            receiverInput: document.getElementById('receiver-id')
+        };
+
+        function addLog(msg, type = 'sys') {
+            const time = new Date().toLocaleTimeString();
+            const div = document.createElement('div');
+            div.className = `log-entry log-${type}`;
+            div.innerHTML = `<strong>[${time}]</strong> ${msg}`;
+            el.log.appendChild(div);
+            el.log.scrollTop = el.log.scrollHeight;
+        }
+
+        function updateCallUI(status, details) {
+            el.callPanel.style.display = 'block';
+            el.callStatus.textContent = status;
+            if (details) el.callDetails.innerHTML = details;
+            
+            // Hide all by default
+            el.btnRinging.style.display = 'none';
+            el.btnAccept.style.display = 'none';
+            el.btnReject.style.display = 'none';
+            el.btnEnd.style.display = 'none';
+
+            if (status === 'INCOMING') {
+                el.btnRinging.style.display = 'block';
+                el.btnAccept.style.display = 'block';
+                el.btnReject.style.display = 'block';
+            } else if (status === 'INITIATED' || status === 'RINGING' || status === 'ONGOING') {
+                el.btnEnd.style.display = 'block';
+            } else {
+                setTimeout(() => { if(el.callStatus.textContent === status) el.callPanel.style.display='none'; }, 3000);
+            }
+        }
+
+        el.btnConnect.onclick = () => {
+            const url = el.wsUrl.value;
+            const token = el.token.value.trim();
+            if (!token) return alert('Enter JWT Token');
+
+            addLog(`Connecting to ${url}...`);
+            ws = new WebSocket(`${url}?token=${token}`);
+
+            ws.onopen = () => {
+                el.statusText.innerHTML = '● Connected';
+                el.statusText.style.color = '#25D366';
+                el.btnConnect.style.display = 'none';
+                el.btnDisconnect.style.display = 'block';
+                el.controls.style.opacity = '1';
+                el.controls.style.pointerEvents = 'auto';
+                addLog('WebSocket Connected!', 'sys');
+            };
+
+            ws.onmessage = (evt) => {
+                const data = JSON.parse(evt.data);
+                addLog(`IN: ${JSON.stringify(data)}`, 'in');
+
+                switch(data.type) {
+                    case 'call_incoming':
+                        currentCallId = data.call_id;
+                        currentPeerId = data.caller_id;
+                        updateCallUI('INCOMING', `From: <b>${data.caller_name}</b><br>Type: ${data.call_type}`);
+                        break;
+                    case 'call_initiated':
+                        currentCallId = data.call_id;
+                        updateCallUI('INITIATED', `Call ID: ${data.call_id}<br>Waiting for receiver...`);
+                        break;
+                    case 'call_ringing':
+                        updateCallUI('RINGING', `User is ringing...`);
+                        break;
+                    case 'call_answer':
+                        updateCallUI('ONGOING', `Connected with User ${data.sender_id}`);
+                        break;
+                    case 'call_ended':
+                    case 'call_rejected':
+                    case 'call_missed':
+                        updateCallUI(data.type.replace('call_', '').toUpperCase(), `Call ${data.type.replace('call_', '')}`);
+                        currentCallId = null;
+                        break;
+                }
+            };
+
+            ws.onclose = () => {
+                el.statusText.innerHTML = '● Disconnected';
+                el.statusText.style.color = 'red';
+                el.btnConnect.style.display = 'block';
+                el.btnDisconnect.style.display = 'none';
+                el.controls.style.opacity = '0.5';
+                el.controls.style.pointerEvents = 'none';
+                addLog('WebSocket Disconnected', 'err');
+            };
+        };
+
+        el.btnDisconnect.onclick = () => ws.close();
+
+        el.btnCall.onclick = () => {
+            const receiverId = parseInt(el.receiverInput.value);
+            const type = document.getElementById('call-type').value;
+            if (!receiverId) return alert('Enter Receiver ID');
+
+            const msg = { type: 'call_initiate', receiver_id: receiverId, call_type: type };
+            ws.send(json(msg));
+            currentPeerId = receiverId;
+            addLog(`OUT: ${JSON.stringify(msg)}`, 'out');
+        };
+
+        el.btnRinging.onclick = () => {
+            const msg = { type: 'call_ringing', call_id: currentCallId, caller_id: currentPeerId };
+            ws.send(json(msg));
+            addLog(`OUT: ${JSON.stringify(msg)}`, 'out');
+            updateCallUI('RINGING', 'You are ringing...');
+        };
+
+        el.btnAccept.onclick = () => {
+            const msg = { type: 'call_answer', call_id: currentCallId, caller_id: currentPeerId, sdp: "flutter-sdp-answer" };
+            ws.send(json(msg));
+            addLog(`OUT: ${JSON.stringify(msg)}`, 'out');
+            updateCallUI('ONGOING', 'Call connected');
+        };
+
+        el.btnReject.onclick = () => {
+            const msg = { type: 'call_reject', call_id: currentCallId, caller_id: currentPeerId, reason: 'rejected' };
+            ws.send(json(msg));
+            addLog(`OUT: ${JSON.stringify(msg)}`, 'out');
+            updateCallUI('REJECTED');
+        };
+
+        el.btnEnd.onclick = () => {
+            const msg = { type: 'call_end', call_id: currentCallId, peer_id: currentPeerId };
+            ws.send(json(msg));
+            addLog(`OUT: ${JSON.stringify(msg)}`, 'out');
+            updateCallUI('ENDED');
+        };
+
+        document.getElementById('btn-clear').onclick = () => el.log.innerHTML = '';
+        
+        function json(obj) { return JSON.stringify(obj); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticating — ChatApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a884;
+            --bg: #f0f2f5;
+            --text: #3b4a54;
+            --surface: #ffffff;
+            --error: #ea0038;
+        }
+        [data-theme="dark"] {
+            --bg: #111b21;
+            --text: #e9edef;
+            --surface: #222e35;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            transition: background-color 0.3s ease;
+        }
+        .loader-container {
+            text-align: center;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 17px 50px 0 rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+        .success-icon {
+            color: var(--primary);
+            display: none;
+            margin-bottom: 24px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        h2 {
+            margin: 0 0 12px;
+            font-weight: 600;
+            font-size: 22px;
+        }
+        p {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .error {
+            color: var(--error);
+            display: none;
+        }
+        .success-check {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-container">
+        <div class="spinner" id="spinner"></div>
+        <div class="success-check" id="successIcon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <h2 id="status">Authenticating...</h2>
+        <p id="message">Setting up your secure session.</p>
+        <p id="error" class="error"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply theme from localStorage if exists
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const userId = urlParams.get('user_id');
+            const mobile = urlParams.get('mobile');
+            const secretKey = urlParams.get('secret_key');
+            const receiverPhone = urlParams.get('receiver_phone');
+            const receiverText = urlParams.get('text');
+
+            if (token && userId && mobile) {
+                // Clear any existing session first to avoid conflicts
+                localStorage.removeItem('chatToken');
+                localStorage.removeItem('chatUserId');
+                localStorage.removeItem('chatMobile');
+                localStorage.removeItem('chatSecret');
+                localStorage.removeItem('chatDirectReceiverPhone');
+                localStorage.removeItem('chatDirectReceiverMessage');
+
+                // Save to localStorage
+                localStorage.setItem('chatToken', token);
+                localStorage.setItem('chatUserId', userId);
+                localStorage.setItem('chatMobile', mobile);
+                
+                if (secretKey) {
+                    localStorage.setItem('chatSecret', secretKey);
+                }
+                if (receiverPhone) {
+                    // Clean phone number: keep only digits
+                    const cleanPhone = String(receiverPhone).replace(/\D/g, '');
+                    localStorage.setItem('chatDirectReceiverPhone', cleanPhone);
+                }
+                if (receiverText) {
+                    localStorage.setItem('chatDirectReceiverMessage', receiverText);
+                }
+
+                // Show success state
+                document.getElementById('spinner').style.display = 'none';
+                document.getElementById('successIcon').style.display = 'block';
+                document.getElementById('status').textContent = 'Authenticated!';
+                document.getElementById('message').textContent = 'Welcome back! Redirecting to your dashboard...';
+
+                // Redirect to chat.html
+                // Use replace to prevent user from going back to this transition page
+                setTimeout(() => {
+                    window.location.replace('chat.html');
+                }, 1200);
+            } else {
+                document.getElementById('spinner').style.display = 'none';
+                document.getElementById('status').textContent = 'Authentication Failed';
+                document.getElementById('message').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                
+                let errorMsg = 'Missing authentication tokens.';
+                if (!token) errorMsg = 'Invalid session token.';
+                else if (!userId) errorMsg = 'User identification failed.';
+                else if (!mobile) errorMsg = 'Mobile identifier missing.';
+                
+                document.getElementById('error').textContent = errorMsg + ' Please try logging in again.';
+            }
+        });
+    </script>
+</body>
+</html>

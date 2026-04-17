@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Web Application - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+        <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    </div>
+
+    <div class="top-band"></div>
+    
+    <div class="app-container">
+        <div class="login-card">
+            <div class="brand-section">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <h1>Welcome to Chat</h1>
+                <p>Connect with your friends and family directly from your browser.</p>
+            </div>
+
+            <div class="form-section">
+                <!-- Mobile Form -->
+                <div id="mobileFormContainer" class="form-container active">
+                    <h2>Log in with your Mobile</h2>
+                    <p class="subtitle">Enter your mobile number to get an OTP.</p>
+                    
+                    <form id="mobileForm" class="login-form">
+                        <div class="input-group">
+                            <label for="mobileInput">Mobile Number</label>
+                            <div class="input-wrapper">
+                                <span class="country-code">+91</span>
+                                <input type="number" id="mobileInput" placeholder="Enter 10 digit number" required pattern="[0-9]{10}" autocomplete="off">
+                            </div>
+                            <span class="error-message" id="mobileError"></span>
+                        </div>
+                        <button type="submit" class="btn-primary" id="sendOtpBtn">
+                            <span class="btn-text">Send OTP</span>
+                            <div class="loader" id="mobileLoader"></div>
+                        </button>
+                    </form>
+                    <div class="back-link" style="margin-top: 20px;">
+                        <a href="#" id="switchToQrBtn">Log in with QR Code</a>
+                    </div>
+                </div>
+
+                <!-- QR Form -->
+                <div id="qrFormContainer" class="form-container">
+                    <h2>Log in with QR Code</h2>
+                    <p class="subtitle" style="margin-bottom: 20px;">1. Open Chat App on your phone<br>2. Tap Menu and select Settings<br>3. Select Linked Devices<br>4. Point your phone to this screen to capture the code</p>
+                    
+                    <div class="qr-wrapper" style="display: flex; justify-content: center; align-items: center; background: white; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; width: fit-content; margin: 0 auto; min-height: 200px;">
+                        <img id="qrImage" src="" alt="Scan this QR code" style="width: 200px; height: 200px; display: none;">
+                        <div class="loader" id="qrLoader" style="display: block;"></div>
+                    </div>
+                    
+                    <div class="back-link" style="margin-top: 20px;">
+                        <a href="#" id="switchToMobileBtn">Log in with Mobile Number</a>
+                    </div>
+                </div>
+
+                <!-- OTP Form -->
+                <div id="otpFormContainer" class="form-container">
+                    <h2>Verify OTP</h2>
+                    <p class="subtitle">We've sent a 6-digit code to <br><span id="displayMobile" class="highlight-text"></span></p>
+                    
+                    <form id="otpForm" class="login-form">
+                        <div class="input-group">
+                            <label>One Time Password</label>
+                            <div class="otp-inputs" id="otpInputGroup">
+                                <input type="text" maxlength="1" class="otp-box" required>
+                                <input type="text" maxlength="1" class="otp-box" required>
+                                <input type="text" maxlength="1" class="otp-box" required>
+                                <input type="text" maxlength="1" class="otp-box" required>
+                                <input type="text" maxlength="1" class="otp-box" required>
+                                <input type="text" maxlength="1" class="otp-box" required>
+                            </div>
+                            <span class="error-message" id="otpError"></span>
+                        </div>
+                        <button type="submit" class="btn-primary" id="verifyOtpBtn">
+                            <span class="btn-text">Verify & Login</span>
+                            <div class="loader" id="otpLoader"></div>
+                        </button>
+                    </form>
+                    
+                    <div class="back-link">
+                        <a href="#" id="backToMobileBtn">Change mobile number</a>
+                    </div>
+                </div>
+                
+                <!-- Success State -->
+                <div id="successContainer" class="form-container">
+                    <div class="success-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h2>Login Successful!</h2>
+                    <p>Redirecting to chats...</p>
+                </div>
+            </div>
+        </div>
+        <div class="api-config" style="display: none;">
+            <label for="apiUrlInput">API Base URL (for testing):</label>
+            <input type="text" id="apiUrlInput" value="https://chatapp.webspidy.in">
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>

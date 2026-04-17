@@ -1,0 +1,24 @@
+# Enhanced .htaccess with WebSocket Support
+# Note: This requires mod_proxy_wstunnel to be enabled in Apache
+# If WebSocket doesn't work, you need to configure Apache vhost directly
+
+RewriteEngine On
+
+# WebSocket support - MUST be before other rules
+# This checks for WebSocket upgrade headers and proxies to WebSocket
+RewriteCond %{HTTP:Upgrade} =websocket [NC]
+RewriteCond %{HTTP:Connection} =upgrade [NC]
+RewriteRule ^/?(.*) ws://localhost:8800/$1 [P,L]
+
+# Proxy all other requests to FastAPI app
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ http://localhost:8800/$1 [P,L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
